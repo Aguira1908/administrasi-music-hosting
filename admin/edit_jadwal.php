@@ -37,15 +37,15 @@ oci_execute($instruktur);
 // ======================
 // UPDATE JADWAL
 // ======================
-if(isset($_POST['update'])){
+if (isset($_POST['update'])) {
 
-    $id_siswa = $_POST['id_siswa'];
-    $id_instruktur = $_POST['id_instruktur'];
-    $instrument = $_POST['instrument'];
-    $tanggal = $_POST['tanggal'];
-    $jam = $_POST['jam'];
+  $id_siswa = $_POST['id_siswa'];
+  $id_instruktur = $_POST['id_instruktur'];
+  $instrument = $_POST['instrument'];
+  $tanggal = $_POST['tanggal'];
+  $jam = $_POST['jam'];
 
-    $update = "UPDATE jadwal
+  $update = "UPDATE jadwal
                SET id_siswa = :id_siswa,
                    id_instruktur = :id_instruktur,
                    instrument = :instrument,
@@ -53,167 +53,172 @@ if(isset($_POST['update'])){
                    jam = :jam
                WHERE id_jadwal = :id";
 
-    $stmt = oci_parse($conn, $update);
+  $stmt = oci_parse($conn, $update);
 
-    oci_bind_by_name($stmt, ":id_siswa", $id_siswa);
-    oci_bind_by_name($stmt, ":id_instruktur", $id_instruktur);
-    oci_bind_by_name($stmt, ":instrument", $instrument);
-    oci_bind_by_name($stmt, ":tanggal", $tanggal);
-    oci_bind_by_name($stmt, ":jam", $jam);
-    oci_bind_by_name($stmt, ":id", $id);
+  oci_bind_by_name($stmt, ":id_siswa", $id_siswa);
+  oci_bind_by_name($stmt, ":id_instruktur", $id_instruktur);
+  oci_bind_by_name($stmt, ":instrument", $instrument);
+  oci_bind_by_name($stmt, ":tanggal", $tanggal);
+  oci_bind_by_name($stmt, ":jam", $jam);
+  oci_bind_by_name($stmt, ":id", $id);
 
-    $result = oci_execute($stmt, OCI_COMMIT_ON_SUCCESS);
+  $result = oci_execute($stmt, OCI_COMMIT_ON_SUCCESS);
 
-    // DEBUG ERROR
-    if(!$result){
+  // DEBUG ERROR
+  if (!$result) {
 
-        $e = oci_error($stmt);
+    $e = oci_error($stmt);
 
-        echo "<pre>";
-        print_r($e);
-        echo "</pre>";
+    echo "<pre>";
+    print_r($e);
+    echo "</pre>";
+  } else {
 
-    } else {
-
-        header("Location: jadwal.php");
-        exit;
-    }
+    header("Location: jadwal.php");
+    exit;
+  }
 }
 
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
-    <meta charset="UTF-8">
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
 
-    <title>Edit Jadwal</title>
+  <title>Edit Jadwal</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
 
-    <link rel="stylesheet"
-          href="../assets/css/style.css">
+  <link rel="stylesheet"
+    href="../assets/css/style.css">
 
 </head>
+
 <body>
 
-<div class="main">
+  <div class="main">
 
     <div class="form-container">
 
-        <h2 class="form-title">
-            Edit Jadwal
-        </h2>
+      <h2 class="form-title">
+        Edit Jadwal
+      </h2>
 
-        <form method="POST">
+      <form method="POST">
 
-            <!-- SISWA -->
-            <div class="mb-3">
+        <!-- SISWA -->
+        <div class="mb-3">
 
-                <label class="form-label">
-                    Siswa
-                </label>
+          <label class="form-label">
+            Siswa
+          </label>
 
-                <select name="id_siswa"
-                        class="form-control">
+          <select name="id_siswa"
+            class="form-control">
 
-                    <?php while($s = oci_fetch_array($siswa, OCI_ASSOC)) { ?>
+            <?php while ($s = oci_fetch_array($siswa, OCI_ASSOC)) { ?>
 
-                        <option value="<?= $s['ID_SISWA']; ?>"
-                        <?= ($data['ID_SISWA'] == $s['ID_SISWA']) ? 'selected' : ''; ?>>
+              <option value="<?= $s['ID_SISWA']; ?>"
+                <?= ($data['ID_SISWA'] == $s['ID_SISWA']) ? 'selected' : ''; ?>>
 
-                            <?= $s['NAMA']; ?>
+                <?= $s['NAMA']; ?>
 
-                        </option>
+              </option>
 
-                    <?php } ?>
+            <?php } ?>
 
-                </select>
+          </select>
 
-            </div>
+        </div>
 
-            <!-- INSTRUKTUR -->
-            <div class="mb-3">
+        <!-- INSTRUKTUR -->
+        <div class="mb-3">
 
-                <label class="form-label">
-                    Instruktur
-                </label>
+          <label class="form-label">
+            Instruktur
+          </label>
 
-                <select name="id_instruktur"
-                        class="form-control">
+          <select name="id_instruktur"
+            class="form-control">
 
-                    <?php while($i = oci_fetch_array($instruktur, OCI_ASSOC)) { ?>
+            <?php while ($i = oci_fetch_array($instruktur, OCI_ASSOC)) { ?>
 
-                        <option value="<?= $i['ID_INSTRUKTUR']; ?>"
-                        <?= ($data['ID_INSTRUKTUR'] == $i['ID_INSTRUKTUR']) ? 'selected' : ''; ?>>
+              <option value="<?= $i['ID_INSTRUKTUR']; ?>"
+                <?= ($data['ID_INSTRUKTUR'] == $i['ID_INSTRUKTUR']) ? 'selected' : ''; ?>>
 
-                            <?= $i['NAMA']; ?>
+                <?= $i['NAMA']; ?>
 
-                        </option>
+              </option>
 
-                    <?php } ?>
+            <?php } ?>
 
-                </select>
+          </select>
 
-            </div>
+        </div>
 
-            <!-- INSTRUMENT -->
-            <div class="mb-3">
+        <!-- INSTRUMENT -->
+        <div class="mb-3">
 
-                <label class="form-label">
-                    Instrument
-                </label>
+          <label class="form-label">
+            Instrument
+          </label>
 
-                <input type="text"
-                       name="instrument"
-                       class="form-control"
-                       value="<?= $data['INSTRUMENT']; ?>">
+          <input type="text"
+            name="instrument"
+            class="form-control"
+            value="<?= $data['INSTRUMENT']; ?>">
 
-            </div>
+        </div>
 
-            <!-- TANGGAL -->
-            <div class="mb-3">
+        <!-- TANGGAL -->
+        <div class="mb-3">
 
-                <label class="form-label">
-                    Tanggal
-                </label>
+          <label class="form-label">
+            Tanggal
+          </label>
 
-                <input type="date"
-                       name="tanggal"
-                       class="form-control"
-                       value="<?= date('Y-m-d', strtotime($data['TANGGAL'])); ?>">
+          <input type="date"
+            name="tanggal"
+            class="form-control"
+            value="<?= date('Y-m-d', strtotime($data['TANGGAL'])); ?>">
 
-            </div>
+        </div>
 
-            <!-- JAM -->
-            <div class="mb-4">
+        <!-- JAM -->
+        <div class="mb-4">
 
-                <label class="form-label">
-                    Jam
-                </label>
+          <label class="form-label">
+            Jam
+          </label>
 
-                <input type="time"
-                       name="jam"
-                       class="form-control"
-                       value="<?= substr($data['JAM'],0,5); ?>">
+          <input type="time"
+            name="jam"
+            class="form-control"
+            value="<?= substr($data['JAM'], 0, 5); ?>">
 
-            </div>
+        </div>
 
-            <button type="submit"
-                    name="update"
-                    class="btn-save">
+        <button type="submit"
+          name="update"
+          class="btn-save">
 
-                Update Jadwal
+          Update Jadwal
 
-            </button>
+        </button>
 
-        </form>
+
+      </form>
 
     </div>
 
-</div>
+  </div>
 
 </body>
+
 </html>

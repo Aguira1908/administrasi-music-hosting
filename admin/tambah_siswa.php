@@ -4,100 +4,100 @@ session_start();
 
 include '../config/koneksi.php';
 
-if(isset($_POST['simpan'])){
+if (isset($_POST['simpan'])) {
 
-    $nama = $_POST['nama'];
-    $alamat = $_POST['alamat'];
-    $no_hp = $_POST['no_hp'];
+  $nama = $_POST['nama'];
+  $alamat = $_POST['alamat'];
+  $no_hp = $_POST['no_hp'];
 
-    $sql = "INSERT INTO siswa
+  $sql = "INSERT INTO siswa
             (nama, alamat, no_hp)
             VALUES
             (:nama, :alamat, :no_hp)";
 
-    $parse = oci_parse($conn, $sql);
+  $parse = oci_parse($conn, $sql);
 
-    oci_bind_by_name($parse, ":nama", $nama);
-    oci_bind_by_name($parse, ":alamat", $alamat);
-    oci_bind_by_name($parse, ":no_hp", $no_hp);
+  oci_bind_by_name($parse, ":nama", $nama);
+  oci_bind_by_name($parse, ":alamat", $alamat);
+  oci_bind_by_name($parse, ":no_hp", $no_hp);
 
-    oci_execute($parse);
+  oci_execute($parse);
 
-    header("Location: siswa.php");
+  header("Location: siswa.php");
 }
 
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
-    <meta charset="UTF-8">
+  <meta charset="UTF-8">
 
-    <title>Tambah Siswa</title>
+  <title>Tambah Siswa</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-          
-    <link rel="stylesheet"
-          href="../assets/css/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+
+  <link rel="stylesheet"
+    href="../assets/css/style.css">
 
 </head>
+
 <body class="bg-light">
+  <div class="form-container">
 
-<div class="container mt-5">
+    <h3 class="mb-4">Tambah Siswa</h3>
 
-    <div class="card p-4 border-0 shadow rounded-4">
+    <form method="POST">
 
-        <h3 class="mb-4">Tambah Siswa</h3>
+      <div class="mb-3">
 
-        <form method="POST">
+        <label>Nama</label>
 
-            <div class="mb-3">
+        <input type="text"
+          name="nama"
+          class="form-control"
+          required>
 
-                <label>Nama</label>
+      </div>
 
-                <input type="text"
-                       name="nama"
-                       class="form-control"
-                       required>
+      <div class="mb-3">
 
-            </div>
+        <label>Alamat</label>
 
-            <div class="mb-3">
+        <textarea name="alamat"
+          class="form-control"
+          required></textarea>
 
-                <label>Alamat</label>
+      </div>
 
-                <textarea name="alamat"
-                          class="form-control"
-                          required></textarea>
+      <div class="mb-3">
 
-            </div>
+        <label>No HP</label>
 
-            <div class="mb-3">
+        <input type="text"
+          name="no_hp"
+          class="form-control"
+          required>
 
-                <label>No HP</label>
+      </div>
 
-                <input type="text"
-                       name="no_hp"
-                       class="form-control"
-                       required>
+      <button type="submit"
+        name="simpan"
+        class="btn-save">
 
-            </div>
+        Simpan
 
-            <button type="submit"
-                    name="simpan"
-                    class="btn-save">
+      </button>
 
-                Simpan
+    </form>
 
-            </button>
+  </div>
 
-        </form>
-
-    </div>
-
-</div>
+  </div>
 
 </body>
+
 </html>

@@ -4,9 +4,9 @@ session_start();
 include '../config/koneksi.php';
 
 // cek login admin
-if(!isset($_SESSION['email'])){
-    header("Location: ../auth/login.php");
-    exit;
+if (!isset($_SESSION['email'])) {
+  header("Location: ../auth/login.php");
+  exit;
 }
 
 // ambil semua jadwal (admin view)
@@ -38,134 +38,130 @@ $no = 1;
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
-    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
 
-    <title>Data Jadwal</title>
+  <title>Data Jadwal</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-    <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <link rel="stylesheet"
-          href="../assets/css/style.css">
+  <link rel="stylesheet"
+    href="../assets/css/style.css">
+
+  <style>
+    /* KHUSUS HALAMAN JADWAL */
+
+    .main {
+      margin-left: 0 !important;
+      width: 100% !important;
+      padding: 100px 30px 30px !important;
+    }
+
+    .topbar {
+      left: 0 !important;
+      width: 100% !important;
+    }
+  </style>
 
 </head>
+
 <body>
-
-<div class="sidebar">
-
-    <h2>ADMIN BASE</h2>
-
-    <div class="menu">
-
-        <a href="dashboard.php">
-
-            <i class="fa-solid fa-house"></i>
-
-            <span>Dashboard</span>
-
-        </a>
-
-        <a href="jadwal.php">
-
-            <i class="fa-solid fa-calendar"></i>
-
-            <span>Jadwal</span>
-
-        </a>
-
-    </div>
-
-</div>
-
-<div class="main">
-
+  <div class="main">
     <div class="topbar">
+      <a href="dashboard.php" class="home-btn">
+        <i class="fa-solid fa-house"></i>
+      </a>
 
-        <h4>Data Jadwal</h4>
+      <h4>Data Jadwal</h4>
 
-        <a href="tambah_jadwal.php"
-           class="btn-save text-decoration-none">
-
-            + Tambah Jadwal
-
-        </a>
+      <a href="tambah_jadwal.php"
+        class="btn-save">
+        + Tambah Jadwal
+      </a>
 
     </div>
-
     <div class="card p-4 border-0 shadow-sm rounded-4">
 
-        <table class="table table-hover">
+      <div class="table-responsive">
 
-            <thead>
+        <table class="table table-hover align-middle">
 
-                <tr>
+          <thead class="table-light">
 
-                    <th>No</th>
-                    <th>Siswa</th>
-                    <th>Instruktur</th>
-                    <th>Instrument</th>
-                    <th>Tanggal</th>
-                    <th>Jam</th>
-                    <th>Aksi</th>
+            <tr>
+              <th>No</th>
+              <th>Siswa</th>
+              <th>Instruktur</th>
+              <th>Instrument</th>
+              <th>Tanggal</th>
+              <th>Jam</th>
+              <th>Aksi</th>
+            </tr>
 
-                </tr>
+          </thead>
 
-            </thead>
+          <tbody>
 
-            <tbody>
+            <?php while ($row = oci_fetch_array($parse, OCI_ASSOC)) { ?>
 
-            <?php while($row = oci_fetch_array($parse, OCI_ASSOC)) { ?>
+              <tr>
 
-                <tr>
+                <td data-label="No">
+                  <?= $no++; ?>
+                </td>
 
-                    <td><?= $no++; ?></td>
+                <td data-label="Siswa">
+                  <?= $row['NAMA_SISWA']; ?>
+                </td>
 
-                    <td><?= $row['NAMA_SISWA']; ?></td>
+                <td data-label="Instruktur">
+                  <?= $row['NAMA_INSTRUKTUR']; ?>
+                </td>
 
-                    <td><?= $row['NAMA_INSTRUKTUR']; ?></td>
+                <td data-label="Instrument">
+                  <?= $row['INSTRUMENT']; ?>
+                </td>
 
-                    <td><?= $row['INSTRUMENT']; ?></td>
+                <td data-label="Tanggal">
+                  <?= $row['TANGGAL']; ?>
+                </td>
 
-                    <td><?= $row['TANGGAL']; ?></td>
+                <td data-label="Jam">
+                  <?= $row['JAM']; ?>
+                </td>
 
-                    <td><?= $row['JAM']; ?></td>
+                <td data-label="">
 
-                    <td>
+                  <div class="btn-action">
 
-                        <td>
+                    <a href="edit_jadwal.php?id=<?= $row['ID_JADWAL']; ?>"
+                      class="btn btn-warning btn-sm">
+                      Edit
+                    </a>
 
-    <a href="edit_jadwal.php?id=<?= $row['ID_JADWAL']; ?>"
-       class="btn btn-warning btn-sm">
+                    <a href="hapus_jadwal.php?id=<?= $row['ID_JADWAL']; ?>"
+                      class="btn btn-danger btn-sm"
+                      onclick="return confirm('Yakin ingin menghapus jadwal ini?')">
+                      Hapus
+                    </a>
 
-        Edit
+                  </div>
 
-    </a>
+                </td>
 
-    <a href="hapus_jadwal.php?id=<?= $row['ID_JADWAL']; ?>"
-       class="btn btn-danger btn-sm"
-       onclick="return confirm('Yakin ingin menghapus jadwal ini?')">
-
-        Hapus
-
-    </a>
-
-</td>
-                    </td>
-
-                </tr>
+              </tr>
 
             <?php } ?>
 
-            </tbody>
+          </tbody>
 
         </table>
 
+      </div>
+
     </div>
-
-</div>
-
-</body>
-</html>

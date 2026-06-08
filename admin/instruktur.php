@@ -5,10 +5,10 @@ session_start();
 include '../config/koneksi.php';
 
 // cek login
-if(!isset($_SESSION['email'])){
+if (!isset($_SESSION['email'])) {
 
-    header("Location: ../auth/login.php");
-    exit;
+  header("Location: ../auth/login.php");
+  exit;
 }
 
 // query instruktur
@@ -19,12 +19,12 @@ $parse = oci_parse($conn, $sql);
 
 $result = oci_execute($parse);
 
-if(!$result){
+if (!$result) {
 
-    $e = oci_error($parse);
+  $e = oci_error($parse);
 
-    echo $e['message'];
-    exit;
+  echo $e['message'];
+  exit;
 }
 
 $no = 1;
@@ -33,135 +33,136 @@ $no = 1;
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
-    <meta charset="UTF-8">
+  <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
 
-    <title>Data Instruktur</title>
+  <title>Data Instruktur</title>
 
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- CSS -->
-    <link rel="stylesheet"
-          href="../assets/css/style.css">
+  <!-- CSS -->
+  <link rel="stylesheet"
+    href="../assets/css/style.css">
+
+  <style>
+    .main {
+      margin-left: 0 !important;
+      width: 100% !important;
+      padding: 100px 30px 30px !important;
+    }
+
+    .topbar {
+      left: 0 !important;
+      width: 100% !important;
+    }
+  </style>
 
 </head>
+
 <body>
 
-<div class="sidebar">
-
-    <h2>ADMIN BASE</h2>
-
-    <div class="menu">
-
-        <a href="dashboard.php">
-            <i class="fa fa-home"></i>
-            Dashboard
-        </a>
-
-        <a href="instruktur.php">
-            <i class="fa fa-user-tie"></i>
-            Instruktur
-        </a>
-
-    </div>
-
-</div>
-
-<div class="main">
-
-    <!-- TOPBAR -->
+  <div class="main">
     <div class="topbar">
 
-        <h4>Data Instruktur</h4>
+      <a href="dashboard.php" class="home-btn">
+        <i class="fa-solid fa-house"></i>
+      </a>
+      <h4>Data Instruktur</h4>
 
-        <a href="tambah_instruktur.php"
-           class="btn-save text-decoration-none">
+      <a href="tambah_instruktur.php"
+        class="btn-save">
 
-            + Tambah Instruktur
+        + Tambah Instruktur
 
-        </a>
+      </a>
 
     </div>
 
     <!-- TABLE -->
     <div class="card p-4 border-0 shadow-sm rounded-4">
 
-        <table class="table table-hover align-middle">
+      <table class="table table-hover align-middle">
 
-            <thead class="table-light">
+        <thead class="table-light">
 
-                <tr>
+          <tr>
 
-                    <th>No</th>
-                    <th>Nama</th>
-                    <th>Instrument</th>
-                    <th>No HP</th>
-                    <th>Aksi</th>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Instrument</th>
+            <th>No HP</th>
+            <th>Aksi</th>
 
-                </tr>
+          </tr>
 
-            </thead>
+        </thead>
 
-            <tbody>
+        <tbody>
 
-            <?php while($row = oci_fetch_array($parse, OCI_ASSOC)) { ?>
+          <?php while ($row = oci_fetch_array($parse, OCI_ASSOC)) { ?>
 
-                <tr>
+            <tr>
 
-                    <td><?= $no++; ?></td>
+              <td data-label="No">
+                <?= $no++; ?>
+              </td>
 
-                    <td><?= $row['NAMA']; ?></td>
+              <td data-label="Nama">
+                <?= $row['NAMA']; ?>
+              </td>
 
-                    <td>
+              <td data-label="Instrument">
+                <?= isset($row['INSTRUMENT'])
+                  ? $row['INSTRUMENT']
+                  : '-'; ?>
+              </td>
 
-                        <?= isset($row['INSTRUMENT'])
-                            ? $row['INSTRUMENT']
-                            : '-'; ?>
+              <td data-label="No HP">
+                <?= $row['NO_HP']; ?>
+              </td>
 
-                    </td>
+              <td data-label="">
 
-                    <td><?= $row['NO_HP']; ?></td>
+                <div class="btn-action">
 
-                    <td>
+                  <a href="edit_instruktur.php?id=<?= $row['ID_INSTRUKTUR']; ?>"
+                    class="btn btn-warning btn-sm">
+                    Edit
+                  </a>
 
-                        <a href="edit_instruktur.php?id=<?= $row['ID_INSTRUKTUR']; ?>"
-                           class="btn btn-warning btn-sm">
+                  <a href="hapus_instruktur.php?id=<?= $row['ID_INSTRUKTUR']; ?>"
+                    class="btn btn-danger btn-sm"
+                    onclick="return confirm('Yakin ingin menghapus data?')">
+                    Hapus
+                  </a>
 
-                            Edit
+                </div>
 
-                        </a>
+              </td>
 
-                        <a href="hapus_instruktur.php?id=<?= $row['ID_INSTRUKTUR']; ?>"
-                           class="btn btn-danger btn-sm"
-                           onclick="return confirm('Yakin ingin menghapus data?')">
+            </tr>
 
-                            Hapus
+          <?php } ?>
 
-                        </a>
+        </tbody>
 
-                    </td>
-
-                </tr>
-
-            <?php } ?>
-
-            </tbody>
-
-        </table>
+      </table>
 
     </div>
 
-</div>
+  </div>
 
 </body>
+
 </html>

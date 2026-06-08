@@ -4,10 +4,10 @@ session_start();
 
 include '../config/koneksi.php';
 
-if(!isset($_SESSION['email'])){
+if (!isset($_SESSION['email'])) {
 
-    header("Location: ../auth/login.php");
-    exit;
+  header("Location: ../auth/login.php");
+  exit;
 }
 
 // JOIN pembayaran + siswa
@@ -35,150 +35,142 @@ $no = 1;
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 
-    <meta charset="UTF-8">
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
 
-    <title>Data Pembayaran</title>
+  <title>Data Pembayaran</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-          
-    <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
 
-    <link rel="stylesheet"
-          href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+  <link rel="stylesheet"
+    href="../assets/css/style.css">
+
+  <style>
+    .main {
+      margin-left: 0 !important;
+      width: 100% !important;
+      padding: 100px 30px 30px !important;
+    }
+
+    .topbar {
+      left: 0 !important;
+      width: 100% !important;
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="sidebar">
-
-    <h2>ADMIN BASE</h2>
-
-    <div class="menu">
-
-        <a href="dashboard.php">
-
-    <i class="fa-solid fa-house"></i>
-
-    <span>Dashboard</span>
-
-</a>
-
-<a href="pembayaran.php">
-
-    <i class="fa-solid fa-wallet"></i>
-
-    <span>Pembayaran</span>
-
-</a>
-
-    </div>
-
-</div>
-
-
-<div class="main">
+  <div class="main">
 
     <div class="topbar">
+      <a href="dashboard.php" class="home-btn">
+        <i class="fa-solid fa-house"></i>
+      </a>
+      <h4>Data Pembayaran</h4>
 
-        <h4>Data Pembayaran</h4>
+      <a href="tambah_pembayaran.php"
+        class="btn-save">
 
-        <a href="tambah_pembayaran.php"
-           class="btn-save text-decoration-none">
+        + Tambah Pembayaran
 
-            + Tambah Pembayaran
-
-        </a>
+      </a>
 
     </div>
 
     <div class="card p-4 border-0 shadow-sm rounded-4">
 
-        <table class="table table-hover">
+      <table class="table table-hover">
 
-            <thead>
+        <thead>
 
-                <tr>
+          <tr>
 
-                    <th>No</th>
-                    <th>Siswa</th>
-                    <th>Jumlah</th>
-                    <th>Tanggal Bayar</th>
-                    <th>Status</th>
-                    <th>Aksi</th>
+            <th>No</th>
+            <th>Siswa</th>
+            <th>Jumlah</th>
+            <th>Tanggal Bayar</th>
+            <th>Status</th>
+            <th>Aksi</th>
 
-                </tr>
+          </tr>
 
-            </thead>
+        </thead>
 
-            <tbody>
+        <tbody>
 
-            <?php while($row = oci_fetch_array($parse, OCI_ASSOC)) { ?>
+          <?php while ($row = oci_fetch_array($parse, OCI_ASSOC)) { ?>
 
-                <tr>
+            <tr>
 
-                    <td><?= $no++; ?></td>
+              <td><?= $no++; ?></td>
 
-                    <td><?= $row['NAMA_SISWA']; ?></td>
+              <td><?= $row['NAMA_SISWA']; ?></td>
 
-                    <td>Rp <?= number_format($row['JUMLAH']); ?></td>
+              <td>Rp <?= number_format($row['JUMLAH']); ?></td>
 
-                    <td><?= $row['TANGGAL_BAYAR']; ?></td>
+              <td><?= $row['TANGGAL_BAYAR']; ?></td>
 
-                    <td>
+              <td>
 
-                        <?php if($row['STATUS'] == 'Lunas') { ?>
+                <?php if ($row['STATUS'] == 'Lunas') { ?>
 
-                            <span class="badge bg-success">
+                  <span class="badge bg-success">
 
-                                Lunas
+                    Lunas
 
-                            </span>
+                  </span>
 
-                        <?php } else { ?>
+                <?php } else { ?>
 
-                            <span class="badge bg-danger">
+                  <span class="badge bg-danger">
 
-                                Belum Lunas
+                    Belum Lunas
 
-                            </span>
+                  </span>
 
-                        <?php } ?>
+                <?php } ?>
 
-                    </td>
+              </td>
 
-                    <td>
+              <td>
 
-                        <a href="edit_pembayaran.php?id=<?= $row['ID_PEMBAYARAN']; ?>"
-                           class="btn btn-warning btn-sm">
+                <a href="edit_pembayaran.php?id=<?= $row['ID_PEMBAYARAN']; ?>"
+                  class="btn btn-warning btn-sm">
 
-                            Edit
+                  Edit
 
-                        </a>
+                </a>
 
-                        <a href="hapus_pembayaran.php?id=<?= $row['ID_PEMBAYARAN']; ?>"
-                           class="btn btn-danger btn-sm"
-                           onclick="return confirm('Yakin hapus pembayaran?')">
+                <a href="hapus_pembayaran.php?id=<?= $row['ID_PEMBAYARAN']; ?>"
+                  class="btn btn-danger btn-sm"
+                  onclick="return confirm('Yakin hapus pembayaran?')">
 
-                            Hapus
+                  Hapus
 
-                        </a>
+                </a>
 
-                    </td>
+              </td>
 
-                </tr>
+            </tr>
 
-            <?php } ?>
+          <?php } ?>
 
-            </tbody>
+        </tbody>
 
-        </table>
+      </table>
 
     </div>
 
-</div>
+  </div>
 
 </body>
+
 </html>
